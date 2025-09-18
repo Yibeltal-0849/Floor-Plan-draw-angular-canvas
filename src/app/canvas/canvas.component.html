@@ -1,0 +1,12 @@
+<div class="top-bar">
+  <button (click)="exportToJSON()">Export JSON</button>
+  <input type="file" (change)="onFileSelected($event)" />
+  <button (click)="undo()">Undo</button>
+  <button (click)="redo()">Redo</button>
+  <button (click)="deleteSelected()">Delete</button>
+  <button (click)="copy()">Copy</button>
+  <button (click)="paste()">Paste</button>
+  <button (click)="rotate()">Rotate</button>
+  <button (click)="exportImage()">Export PNG</button>
+</div>
+<canvas #fabricCanvas width="1200" height="800"></canvas>

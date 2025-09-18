@@ -1,0 +1,35 @@
+<div class="sidebar">
+  <h3>Add Building Shape</h3>
+  <label for="shape-select">Shape:</label>
+  <select
+    id="shape-select"
+    [(ngModel)]="selectedShape"
+    (change)="onShapeChange()"
+  >
+    <option *ngFor="let s of buildingShapes" [value]="s">{{ s }}</option>
+  </select>
+  <br />
+  <br />
+  <div *ngIf="showPolygonSides" style="margin-top: 8px">
+    <label for="polygon-sides">Polygon Sides:</label>
+    <input
+      id="polygon-sides"
+      type="number"
+      min="3"
+      [(ngModel)]="polygonSides"
+    />
+  </div>
+  <button (click)="onAddShape()" style="margin-top: 10px">Add Building</button>
+
+  <hr />
+
+  <!-- <button (click)="onDivide('floors')">Divide Into Floors</button> -->
+  <button (click)="onDivide('floors')">Add Floors to Building</button
+  ><br /><br />
+  <!-- <button (click)="onDivide('rooms')" style="margin-top: 5px">
+    Divide Into Rooms
+  </button> -->
+  <button (click)="onDivide('rooms')" style="margin-top: 5px">
+    Add Rooms to Floor
+  </button>
+</div>
